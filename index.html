@@ -1,0 +1,636 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Vania Matos Freitas</title>
+    
+    <!-- Memuat Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tailwind untuk Font Inter dan Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Memuat Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-rose-500 selection:text-white overflow-x-hidden">
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700 dark:border-slate-200">
+            <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toastMessage" class="text-sm font-medium">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- Navigasi Atas (Glassmorphism) -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Nama -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-rose-500/20 group-hover:scale-105 transition-transform">
+                        V
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                        Vania<span class="text-rose-500">.</span>
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#beranda" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Beranda</a>
+                    <a href="#biodata" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Biodata</a>
+                    <a href="#pendidikan" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Pendidikan</a>
+                    <a href="#hobi" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Hobi</a>
+                    <a href="#sapa" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Sapa Saya</a>
+                </nav>
+
+                <!-- Tombol Aksi Kanan (Theme Toggle & Mobile Menu) -->
+                <div class="flex items-center gap-2">
+                    <button id="themeToggle" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <!-- Ikon Matahari (Dark Mode aktif) -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Ikon Bulan (Light Mode aktif) -->
+                        <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dropdown Menu Mobile -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+                <a href="#biodata" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Biodata</a>
+                <a href="#pendidikan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Pendidikan</a>
+                <a href="#hobi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Hobi</a>
+                <a href="#sapa" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Sapa Saya</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+        <!-- BAGIAN 1: HERO / PERKENALAN -->
+        <section id="beranda" class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 lg:p-12 shadow-sm overflow-hidden">
+            <!-- Dekorasi Latar Belakang Halus -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-rose-500/10 dark:bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500/10 dark:bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Kolom Foto Profil -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative group w-56 h-56 sm:w-64 sm:h-64">
+                        <!-- Bingkai Gradien -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-rose-500 via-amber-400 to-emerald-500 rounded-3xl blur-sm opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                        
+                        <!-- Wadah Foto -->
+                        <div class="relative w-full h-full rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800 border-4 border-white dark:border-slate-900 shadow-lg">
+                            <!-- Foto Pengguna dengan Fallback Placeholder -->
+                            <img 
+                                id="profileImage" 
+                                src="1000074162.jpg" 
+                                alt="Foto Profil Vania Matos Freitas" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/e11d48/ffffff?text=Vania+Matos+Freitas';"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            >
+                            
+                            <!-- Tombol Interaktif untuk Memuat / Mengganti Foto di Preview -->
+                            <label for="photoUpload" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/85 via-slate-900/50 to-transparent p-3 text-center cursor-pointer opacity-90 hover:opacity-100 transition-opacity">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-white">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    Ganti / Pilih Foto
+                                </span>
+                            </label>
+                            <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                        </div>
+
+                        <!-- Lencana Zodiak Mengambang -->
+                        <div class="absolute -bottom-3 -right-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-2xl shadow-md flex items-center gap-1.5">
+                            <span class="text-base" role="img" aria-label="Taurus">♉</span>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Taurus</span>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs text-slate-400 dark:text-slate-500 text-center">
+                        Tip: Klik label pada foto jika ingin memuat ulang foto dari galeri.
+                    </p>
+                </div>
+
+                <!-- Kolom Teks Perkenalan -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+                    <!-- Badges Status -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200/60 dark:border-rose-500/20">
+                            🇹🇱 Asal Timor-Leste
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20">
+                            🎓 Mahasiswi UNSRAT
+                        </span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-sm font-semibold uppercase tracking-wider text-rose-500 dark:text-rose-400">
+                            Halo, Selamat Datang!
+                        </p>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Vania Matos <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-amber-500">Freitas</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Saya adalah mahasiswi Program Studi <strong class="text-slate-900 dark:text-white font-semibold">Manajemen</strong> di Fakultas Ekonomi dan Bisnis, Universitas Sam Ratulangi (UNSRAT). Berasal dari Vemasse, Timor-Leste, dan saat ini menetap di Manado, Sulawesi Utara. Di luar aktivitas perkuliahan, saya sangat menyukai olahraga <strong class="text-slate-900 dark:text-white font-semibold">bermain bola</strong>.
+                    </p>
+
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#biodata" class="px-6 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white transition-all shadow-md hover:shadow-lg active:scale-95">
+                            Lihat Biodata Lengkap
+                        </a>
+                        <button id="copyProfileBtn" class="px-6 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center gap-2 active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            Salin Biodata
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: BIODATA LENGKAP (BENTO GRID) -->
+        <section id="biodata" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Tentang Saya</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Biodata Pribadi</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Informasi singkat mengenai identitas dan latar belakang saya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Kartu: Nama Lengkap -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Nama Lengkap</p>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Vania Matos Freitas</h3>
+                </div>
+
+                <!-- Kartu: Tempat, Tanggal Lahir -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Tempat, Tanggal Lahir</p>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Vemasse, 28 April 2007</h3>
+                    <p id="ageDisplay" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Usia: 19 Tahun</p>
+                </div>
+
+                <!-- Kartu: Asal Negara -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-11 h-11 rounded-2xl bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center mb-4 text-2xl">
+                        🇹🇱
+                    </div>
+                    <p class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Asal Negara</p>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Timor-Leste</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lahir di Vemasse</p>
+                </div>
+
+                <!-- Kartu: Alamat Sekarang -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Alamat Sekarang</p>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Manado, Sulawesi Utara</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Indonesia</p>
+                </div>
+
+                <!-- Kartu: Zodiak -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow sm:col-span-2 lg:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-2 mb-2">
+                            <span class="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">♉</span>
+                            <span class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Zodiak</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Taurus (20 April – 20 Mei)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                            Dikenal sebagai pribadi yang tangguh, dapat diandalkan, sabar, dan memiliki tekad kuat dalam mengejar tujuan.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">Tekun</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">Setia</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">Elemen Tanah</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: PENDIDIKAN -->
+        <section id="pendidikan" class="space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Akademik</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Riwayat Pendidikan</h2>
+            </div>
+
+            <div class="relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-900 dark:to-slate-900 border border-slate-800 p-6 sm:p-10 text-white shadow-lg overflow-hidden">
+                <!-- Aksen Dekoratif -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+                            </svg>
+                            Pendidikan Tinggi Saat Ini
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Universitas Sam Ratulangi (UNSRAT)
+                            </h3>
+                            <p class="text-slate-300 mt-1 text-base sm:text-lg">
+                                Manado, Sulawesi Utara
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Fakultas</p>
+                                <p class="text-base font-bold text-white mt-0.5">Ekonomi dan Bisnis</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Program Studi</p>
+                                <p class="text-base font-bold text-white mt-0.5">Manajemen</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fokus Studi -->
+                    <div class="md:w-64 shrink-0 p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Fokus Pembelajaran</p>
+                        <ul class="space-y-2.5 text-sm text-slate-200">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                                Manajemen Strategis & Bisnis
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                Ekonomi & Keuangan
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                Kepemimpinan & Organisasi
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: HOBI & MINAT -->
+        <section id="hobi" class="space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Gaya Hidup</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Hobi & Minat</h2>
+            </div>
+
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Ilustrasi SVG Sepak Bola -->
+                    <div class="md:col-span-4 flex justify-center">
+                        <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:14px_14px]"></div>
+                            <span class="text-7xl select-none transform hover:rotate-12 transition-transform duration-300" role="img" aria-label="Bola Sepak">⚽</span>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi Hobi -->
+                    <div class="md:col-span-8 space-y-4 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                            Olahraga Favorit
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                            Bermain Bola
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Bermain bola bukan sekadar hobi untuk menjaga kebugaran tubuh, tetapi juga mengajarkan saya arti kerja sama tim, sportivitas, strategi, dan semangat pantang menyerah. Di lapangan, saya bisa melepas penat dari rutinitas kuliah sekaligus membangun relasi yang solid bersama teman-teman.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">🤝 Kerja Sama Tim</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">⚡ Energi & Kebugaran</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">🏆 Sportivitas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 5: SAPA VANIA (BUKU TAMU INTERAKTIF) -->
+        <section id="sapa" class="space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Interaksi</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Sapa Vania</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Formulir Pesan -->
+                <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Tinggalkan Pesan Singkat</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Ingin berkenalan atau mengajak main bola bareng di Manado? Tulis pesanmu di sini!</p>
+
+                    <form id="messageForm" class="space-y-4">
+                        <div>
+                            <label for="senderName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Kamu</label>
+                            <input 
+                                type="text" 
+                                id="senderName" 
+                                required 
+                                placeholder="Contoh: Maria" 
+                                class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition-all"
+                            >
+                        </div>
+                        <div>
+                            <label for="senderMessage" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
+                            <textarea 
+                                id="senderMessage" 
+                                rows="3" 
+                                required 
+                                placeholder="Halo Vania, salam kenal!" 
+                                class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition-all resize-none"
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-semibold text-sm shadow-md shadow-rose-500/20 transition-all active:scale-[0.98]">
+                            Kirim Sapaan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Daftar Pesan Terbaru -->
+                <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Sapaan Terbaru</h3>
+                        <span id="messageCount" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">2 Pesan</span>
+                    </div>
+
+                    <div id="messageList" class="space-y-3 overflow-y-auto max-h-72 pr-1">
+                        <!-- Contoh Pesan Awal -->
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-sm text-slate-900 dark:text-white">Teman Kampus UNSRAT</span>
+                                <span class="text-xs text-slate-400">Baru saja</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Semangat terus kuliah Manajemennya di FEB UNSRAT, Vania!</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-sm text-slate-900 dark:text-white">Sahabat dari Timor-Leste</span>
+                                <span class="text-xs text-slate-400">Hari ini</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Sukses selalu di Manado! Kapan-kapan main bola bareng lagi ya ⚽</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-8 bg-white dark:bg-slate-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; <span id="currentYear">2026</span> <strong class="text-slate-800 dark:text-slate-200">Vania Matos Freitas</strong>. Dibuat dengan penuh semangat.</p>
+            <p class="text-xs">Vemasse, Timor-Leste &bull; Manado, Sulawesi Utara</p>
+        </div>
+    </footer>
+
+    <!-- Logika JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // 1. Fungsi Notifikasi Toast
+                const toast = document.getElementById('toast');
+                const toastMessage = document.getElementById('toastMessage');
+                let toastTimeout;
+
+                function showToast(message) {
+                    toastMessage.textContent = message;
+                    toast.classList.remove('translate-y-24', 'opacity-0');
+                    toast.classList.add('translate-y-0', 'opacity-100');
+
+                    clearTimeout(toastTimeout);
+                    toastTimeout = setTimeout(() => {
+                        toast.classList.remove('translate-y-0', 'opacity-100');
+                        toast.classList.add('translate-y-24', 'opacity-0');
+                    }, 3000);
+                }
+
+                // 2. Pengaturan Tema Gelap / Terang (Dark Mode)
+                const themeToggle = document.getElementById('themeToggle');
+                const sunIcon = document.getElementById('sunIcon');
+                const moonIcon = document.getElementById('moonIcon');
+                const htmlEl = document.documentElement;
+
+                function updateThemeIcons(isDark) {
+                    if (isDark) {
+                        sunIcon.classList.remove('hidden');
+                        moonIcon.classList.add('hidden');
+                    } else {
+                        sunIcon.classList.add('hidden');
+                        moonIcon.classList.remove('hidden');
+                    }
+                }
+
+                // Cek preferensi sistem saat awal dimuat
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    htmlEl.classList.add('dark');
+                    updateThemeIcons(true);
+                }
+
+                themeToggle.addEventListener('click', () => {
+                    const isDark = htmlEl.classList.toggle('dark');
+                    updateThemeIcons(isDark);
+                });
+
+                // 3. Menu Navigasi Mobile
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+
+                // 4. Menghitung Usia Otomatis dari Tanggal Lahir (28-04-2007)
+                const birthDate = new Date(2007, 3, 28); // Bulan 3 = April (0-indexed)
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                const ageDisplay = document.getElementById('ageDisplay');
+                if (ageDisplay && age > 0) {
+                    ageDisplay.textContent = `Usia: ${age} Tahun`;
+                }
+
+                // Set tahun berjalan di footer
+                const currentYearEl = document.getElementById('currentYear');
+                if (currentYearEl) {
+                    currentYearEl.textContent = today.getFullYear();
+                }
+
+                // 5. Fitur Ganti / Pilih Foto Lokal (berguna di pratinjau browser)
+                const photoUpload = document.getElementById('photoUpload');
+                const profileImage = document.getElementById('profileImage');
+
+                photoUpload.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file && file.type.startsWith('image/')) {
+                        const objectUrl = URL.createObjectURL(file);
+                        profileImage.src = objectUrl;
+                        showToast('Foto profil berhasil diperbarui!');
+                    } else if (file) {
+                        showToast('Harap pilih file gambar yang valid.');
+                    }
+                });
+
+                // 6. Salin Biodata ke Clipboard menggunakan document.execCommand('copy')
+                const copyProfileBtn = document.getElementById('copyProfileBtn');
+                copyProfileBtn.addEventListener('click', () => {
+                    const bioText = [
+                        'Profil Vania Matos Freitas',
+                        'Nama: Vania Matos Freitas',
+                        'Tempat, Tanggal Lahir: Vemasse, 28-04-2007',
+                        'Asal Negara: Timor-Leste',
+                        'Zodiak: Taurus',
+                        'Alamat Sekarang: Manado, Sulawesi Utara',
+                        'Pendidikan: Universitas Sam Ratulangi (UNSRAT)',
+                        'Fakultas: Ekonomi dan Bisnis',
+                        'Program Studi: Manajemen',
+                        'Hobi: Bermain Bola'
+                    ].join('\n');
+
+                    const tempTextarea = document.createElement('textarea');
+                    tempTextarea.value = bioText;
+                    tempTextarea.style.position = 'fixed';
+                    tempTextarea.style.opacity = '0';
+                    document.body.appendChild(tempTextarea);
+                    tempTextarea.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        showToast('Biodata berhasil disalin ke papan klip!');
+                    } catch (err) {
+                        showToast('Gagal menyalin biodata.');
+                    } finally {
+                        document.body.removeChild(tempTextarea);
+                    }
+                });
+
+                // 7. Form Buku Tamu Interaktif (Sapa Vania)
+                const messageForm = document.getElementById('messageForm');
+                const messageList = document.getElementById('messageList');
+                const messageCount = document.getElementById('messageCount');
+                let totalMessages = 2;
+
+                messageForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nameInput = document.getElementById('senderName');
+                    const msgInput = document.getElementById('senderMessage');
+
+                    const name = nameInput.value.trim();
+                    const msg = msgInput.value.trim();
+
+                    if (!name || !msg) return;
+
+                    // Buat elemen kartu pesan baru secara aman (mencegah XSS dengan textContent)
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-500/10 border border-rose-200/60 dark:border-rose-500/20';
+
+                    const header = document.createElement('div');
+                    header.className = 'flex items-center justify-between mb-1';
+
+                    const authorEl = document.createElement('span');
+                    authorEl.className = 'font-bold text-sm text-slate-900 dark:text-white';
+                    authorEl.textContent = name;
+
+                    const timeEl = document.createElement('span');
+                    timeEl.className = 'text-xs text-rose-500 font-medium';
+                    timeEl.textContent = 'Baru saja';
+
+                    const bodyEl = document.createElement('p');
+                    bodyEl.className = 'text-sm text-slate-700 dark:text-slate-200';
+                    bodyEl.textContent = msg;
+
+                    header.appendChild(authorEl);
+                    header.appendChild(timeEl);
+                    card.appendChild(header);
+                    card.appendChild(bodyEl);
+
+                    messageList.prepend(card);
+                    totalMessages++;
+                    messageCount.textContent = `${totalMessages} Pesan`;
+
+                    messageForm.reset();
+                    showToast('Terima kasih! Sapaanmu sudah ditambahkan.');
+                });
+
+            } catch (error) {
+                console.error('Terjadi kesalahan inisialisasi halaman:', error);
+            }
+        });
+    </script>
+</body>
+</html>
+```
